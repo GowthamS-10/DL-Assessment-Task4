@@ -66,7 +66,7 @@ def show_pipeline_examples() -> None:
 
 def load_subset():
     # IMDb is a balanced binary sentiment dataset; select after a seeded shuffle.
-    ds = load_dataset("imdb")
+    ds = load_dataset("stanfordnlp/imdb")
     train = ds["train"].shuffle(seed=SEED).select(range(TRAIN_LIMIT))
     test = ds["test"].shuffle(seed=SEED).select(range(TEST_LIMIT))
     return train, test
