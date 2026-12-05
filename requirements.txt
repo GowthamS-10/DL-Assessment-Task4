@@ -1,0 +1,7 @@
+transformers>=4.45,<5
+datasets>=3.0,<5
+torch>=2.4
+scikit-learn>=1.5
+numpy>=1.26
+fastapi>=0.115
+uvicorn[standard]>=0.30
