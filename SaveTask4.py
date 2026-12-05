@@ -60,7 +60,8 @@ def show_pipeline_examples() -> None:
         print(json.dumps({"text": text, **result}))
     print("\nNER PIPELINE (3 sentences)")
     for text, result in zip(ner_text, ner(ner_text)):
-        print(json.dumps({"text": text, "entities": result}, ensure_ascii=False))
+        json_safe_entities = [{**entity, "score": float(entity["score"])} for entity in result]
+        print(json.dumps({"text": text, "entities": json_safe_entities}, ensure_ascii=False))
 
 
 def load_subset():
